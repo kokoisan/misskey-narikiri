@@ -5,7 +5,7 @@
 ## 変更してよい場所
 
 - `packages/backend/src/fork/**`、`packages/frontend/src/fork/**`、`packages/frontend-shared/src/fork/**` — 自由
-- 機能許可リスト（`Fork-Feature` のみ）: `packages/backend/src/server/api/EndpointsModule.ts`、`packages/backend/src/postgres.ts`、`packages/backend/src/server/api/endpoints/meta.ts`、`packages/backend/migration/`（新規追加のみ）
+- 機能許可リスト（`Fork-Feature` のみ）: `packages/backend/src/server/api/EndpointsModule.ts`、`packages/backend/src/postgres.ts`、`packages/backend/src/server/api/endpoints/meta.ts`、`packages/backend/src/core/activitypub/models/ApPersonService.ts`、`packages/backend/src/core/entities/UserEntityService.ts`、`packages/backend/migration/`（新規追加のみ）
 - 台帳（機能コミットでも可）: `FORK.md`、`docs/fork/features.json`
 - 基盤（`Fork-Infra` のみ）: `docs/fork/**`（features.json 以外）、`scripts/fork/**`、`.github/workflows/fork*`、`README.md`
 - version（`Fork-Release` のみ）: `package.json` と `packages/misskey-js/package.json` の `version` だけ
@@ -21,7 +21,7 @@
 
 ## フラグ
 
-- 定義は `packages/backend/src/fork/flags.ts` のみ。1行形式 `name: { env: 'MISSKEY_FORK_NAME', description: '説明' },`
+- 定義は `packages/backend/src/fork/flags.ts` のみ。1行形式 `name: { env: 'MISSKEY_FORK_NAME', description: '説明' },`（name は小文字英数字と `_`）
 - 既定値は常に OFF。ON は環境変数のみ。未知の `MISSKEY_FORK_*` は起動エラー
 - 全 OFF で本家と挙動・レスポンスが同一になること。OFF の独自エンドポイントは登録しない
 - `meta` への追加は任意フィールドのみ。全 OFF なら出さない

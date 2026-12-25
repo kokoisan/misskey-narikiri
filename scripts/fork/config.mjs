@@ -38,6 +38,10 @@ export const FEATURE_UPSTREAM_FILES = new Set([
 	'packages/backend/src/server/api/EndpointsModule.ts',
 	'packages/backend/src/postgres.ts',
 	'packages/backend/src/server/api/endpoints/meta.ts',
+	// リモートユーザー更新時のフック（avatar-decoration-federation で追加）
+	'packages/backend/src/core/activitypub/models/ApPersonService.ts',
+	// ユーザーをパックするときのフック（avatar-decoration-federation で追加）
+	'packages/backend/src/core/entities/UserEntityService.ts',
 ]);
 
 /** migration は新規追加のみ */

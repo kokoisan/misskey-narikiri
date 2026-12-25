@@ -55,7 +55,7 @@ export function readBaseRef(doc = readForkMd()) {
 	return { tag, sha };
 }
 
-const FLAG_LINE_RE = /^\t([a-z][a-z0-9]*): \{ env: '(MISSKEY_FORK_[A-Z0-9_]+)', description: '([^']*)' \},$/;
+const FLAG_LINE_RE = /^\t([a-z][a-z0-9_]*): \{ env: '(MISSKEY_FORK_[A-Z0-9_]+)', description: '([^']*)' \},$/;
 
 /** flags.ts の FORK_FLAG_DEFINITIONS を読む。形式が崩れていたら例外にする。 */
 export function parseFlagDefinitions() {

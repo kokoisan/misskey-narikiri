@@ -11,7 +11,7 @@
  * - フラグの追加・削除はこのファイルだけを変更する
  * - 追加するときは下の 1 行形式に合わせる（台帳検証スクリプトがこの形式を読む）
  *     <name>: { env: 'MISSKEY_FORK_<NAME>', description: '説明' },
- *   - name は小文字英数字のみ（例: foo、sample2）
+ *   - name は小文字英数字と _ のみ（例: foo、sample2、avatar_decoration_federation）
  *   - env は `MISSKEY_FORK_` + name の大文字
  * - 増減したら `node scripts/fork/ledger.mjs --write` で FORK.md を更新する
  * - 未知の MISSKEY_FORK_* 環境変数は起動エラーにする（打ち間違い検知）
