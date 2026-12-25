@@ -172,4 +172,19 @@ node scripts/fork/check.mjs        # 台帳・コミットルール・フラグ�
 node scripts/fork/ledger.mjs --write  # FORK.md の自動生成ブロックを更新
 ```
 
+## テスト環境（グローバルを汚さない）
+
+Node・pnpm・PostgreSQL・Redis は `scripts/fork/dev-env` の flake から使い、データ・ログ・pnpm ストアは `.fork-test/` に閉じ込める。システムのサービスや既定ポート（5432 / 6379）、`.gitignore` には触れない（`.fork-test/` は `.git/info/exclude` にだけ追記される）。
+
+```sh
+scripts/fork/test-env.sh up        # PostgreSQL (54312) と Redis (56312) を .fork-test/ で起動
+scripts/fork/test-env.sh status
+scripts/fork/test-env.sh down      # 停止（データは残る）
+scripts/fork/test-env.sh reset-db  # test-misskey を作り直す
+scripts/fork/test-env.sh destroy   # 停止して .fork-test/ を削除
+scripts/fork/test-env.sh run pnpm --filter backend test   # 起動して実行（lockfile は凍結、pnpm は 12.9.0 固定）
+```
+
+注意: フラグ判定は `MISSKEY_FORK_*` を厳格に扱うため、開発用の環境変数に `MISSKEY_FORK_` 接頭辞を使わない（開発シェルは `NARIKIRI_DEV_ENV`）。
+
 AI に作業させる場合は `docs/fork/ai-rules.md` を先に読ませる。

@@ -51,6 +51,7 @@
 
 ## テスト
 
+- 隔離環境: `scripts/fork/test-env.sh run <cmd...>`（PostgreSQL/Redis を `.fork-test/` に起動。グローバル環境や既定ポートに触れない）
 - 全 OFF・全 ON・本番と同じフラグ構成で通す
 - 全 ON でも送信 ActivityPub（未ログイン API・ストリーミング・RSS・エクスポートを含む）にフォーク独自データが含まれないこと
 - フォークの migration を当てた DB で土台SHAの本家コードが起動し、投稿とユーザー削除が成功すること
