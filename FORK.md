@@ -194,4 +194,17 @@ scripts/fork/test-env.sh run pnpm --filter backend test   # 起動して実行�
 
 注意: フラグ判定は `MISSKEY_FORK_*` を厳格に扱うため、開発用の環境変数に `MISSKEY_FORK_` 接頭辞を使わない（開発シェルは `NARIKIRI_DEV_ENV`）。
 
+## 連合の再現（2インスタンス）
+
+本家の `packages/backend/test-federation`（`a.test` / `b.test` の2インスタンス、自前 CA、nginx）を rootless podman + nix shell の docker-compose で動かせる。
+
+1. `scripts/fork/test-env.sh run pnpm --filter backend... build` でバックエンドをビルド
+2. `cd packages/backend/test-federation && nix shell nixpkgs#openssl -c bash ./setup.sh && chmod 644 certificates/*.test.key`
+3. `podman system service --time=0 unix:///tmp/podman.sock &`
+4. `DOCKER_HOST=unix:///tmp/podman.sock NODE_VERSION=26.13.1 nix shell nixpkgs#docker-compose -c docker-compose up -d --scale tester=0`
+5. フラグを有効にする場合は `.config/docker.env` に `MISSKEY_FORK_AVATAR_DECORATION_FEDERATION=true` を足して misskey を再作成する。nginx は起動時に上流の IP を解決するので、misskey を作り直したら `a.test` / `b.test` も作り直す
+6. テストは tester コンテナで実行する（例: `docker-compose run --rm --no-deps --entrypoint node tester <script>`）。`NODE_EXTRA_CA_CERTS` は tester に設定済み
+
+`.config/*.test.*`・`certificates/`・`volumes/`・`docker.env` は test-federation の `.gitignore` で無視される。コンテナイメージは rootless podman のユーザー領域に残る。
+
 AI に作業させる場合は `docs/fork/ai-rules.md` を先に読ませる。
