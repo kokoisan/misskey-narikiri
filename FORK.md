@@ -20,19 +20,26 @@
 ## 機能一覧
 
 <!-- fork:features:start -->
-（機能なし。`docs/fork/features.json` に追加するとここに反映される）
+| ID | 名前 | フラグ | スコープ | 状態 | 連合への露出 | 変更した本家ファイル | migration | 削除・還元条件 |
+|---|---|---|---|---|---|---|---|---|
+| `avatar-decoration-federation` | アバターデコレーションの連合（API ポーリングで受信） | `avatar_decoration_federation` | backend | experimental | 受信のみ | `packages/backend/src/core/activitypub/models/ApPersonService.ts`<br>`packages/backend/src/core/entities/UserEntityService.ts`<br>`packages/backend/src/postgres.ts` | `1798181966785-ForkRemoteAvatarDecoration.js` | 本家に同等の連合機能が入ったら削除 |
 <!-- fork:features:end -->
 
 ## フラグ一覧
 
 <!-- fork:flags:start -->
-（フラグなし。`packages/backend/src/fork/flags.ts` に追加するとここに反映される）
+| フラグ | 環境変数 | 既定 | 説明 |
+|---|---|---|---|
+| `avatar_decoration_federation` | `MISSKEY_FORK_AVATAR_DECORATION_FEDERATION` | OFF | リモートユーザーのアバターデコレーションを API ポーリングで取得する |
 <!-- fork:flags:end -->
 
 ## 変更した本家ファイル
 
 <!-- fork:upstream-files:start -->
-（なし）
+- `packages/backend/migration/1798181966785-ForkRemoteAvatarDecoration.js`（機能: `avatar-decoration-federation`）
+- `packages/backend/src/core/activitypub/models/ApPersonService.ts`（機能: `avatar-decoration-federation`）
+- `packages/backend/src/core/entities/UserEntityService.ts`（機能: `avatar-decoration-federation`）
+- `packages/backend/src/postgres.ts`（機能: `avatar-decoration-federation`）
 <!-- fork:upstream-files:end -->
 
 ---
