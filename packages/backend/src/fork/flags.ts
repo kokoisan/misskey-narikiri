@@ -24,6 +24,7 @@ export interface ForkFlagDefinition {
 export const FORK_FLAG_DEFINITIONS = {
 	// ここにフラグを追加する（例）
 	// sample: { env: 'MISSKEY_FORK_SAMPLE', description: 'サンプル機能' },
+	avatar_decoration_federation: { env: 'MISSKEY_FORK_AVATAR_DECORATION_FEDERATION', description: 'リモートユーザーのアバターデコレーションを API ポーリングで取得する' },
 } as const satisfies Record<string, ForkFlagDefinition>;
 
 export type ForkFlagName = keyof typeof FORK_FLAG_DEFINITIONS;

@@ -40,6 +40,7 @@ import { RoleService } from '@/core/RoleService.js';
 import { DriveFileEntityService } from '@/core/entities/DriveFileEntityService.js';
 import type { AccountMoveService } from '@/core/AccountMoveService.js';
 import { checkHttps } from '@/misc/check-https.js';
+import { syncForkRemoteAvatarDecorations } from '@/fork/avatar-decoration/sync.js';
 import { getApId, getApType, getOneApHrefNullable, isActor, isCollection, isCollectionOrOrderedCollection, isEmoji, isPropertyValue } from '../type.js';
 import { extractApHashtags } from './tag.js';
 import type { OnModuleInit } from '@nestjs/common';
@@ -287,7 +288,7 @@ export class ApPersonService implements OnModuleInit {
 			actually removed the images: in that case, the block above
 			returns the special {id:null}&c value, and we return those
 		*/
-		return {
+		const returnData: any = {
 			...( avatar ? {
 				avatarId: avatar.id,
 				avatarUrl: avatar.url ? this.driveFileEntityService.getPublicUrl(avatar, 'avatar') : null,
@@ -299,6 +300,13 @@ export class ApPersonService implements OnModuleInit {
 				bannerBlurhash: banner.blurhash,
 			} : {}),
 		};
+
+		// fork: アバターデコレーションの API ポーリング（フラグ OFF なら何もしない）
+		await syncForkRemoteAvatarDecorations(this.moduleRef, this.db, user).catch(err => {
+			this.logger.error('error occurred while syncing fork remote avatar decorations', { stack: err });
+		});
+
+		return returnData;
 	}
 
 	/**

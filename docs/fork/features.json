@@ -1,3 +1,13 @@
 {
-	"features": []
+	"features": [
+		{
+			"id": "avatar-decoration-federation",
+			"title": "アバターデコレーションの連合（API ポーリングで受信）",
+			"flags": ["avatar_decoration_federation"],
+			"scope": "backend",
+			"status": "experimental",
+			"federation": "receive",
+			"removal": "本家に同等の連合機能が入ったら削除"
+		}
+	]
 }

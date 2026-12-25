@@ -7,6 +7,7 @@
 import pg from 'pg';
 import { DataSource, Logger, type QueryRunner } from 'typeorm';
 import { entities as charts } from '@/core/chart/entities.js';
+import { forkEntities } from '@/fork/entities.js';
 import { Config } from '@/config.js';
 import MisskeyLogger from '@/logger.js';
 import { bindThis } from '@/decorators.js';
@@ -255,6 +256,7 @@ export const entities = [
 	MiBubbleGameRecord,
 	MiReversiGame,
 	...charts,
+	...forkEntities,
 ];
 
 const log = process.env.NODE_ENV !== 'production';
