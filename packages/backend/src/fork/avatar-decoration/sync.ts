@@ -51,22 +51,31 @@ export async function syncForkRemoteAvatarDecorations(moduleRef: ModuleRef, db: 
 	if (remoteUserId == null) return;
 
 	const federatedInstanceService = moduleRef.get<FederatedInstanceService>('FederatedInstanceService', { strict: false });
-	const instance = await federatedInstanceService.fetch(user.host);
-	if (instance == null || instance.softwareName !== 'misskey') return;
+	// 初回の actor 取得ではインスタンス登録・メタデータ取得が非同期なため、ここで登録を確実に行う。
+	// softwareName がまだ分からない場合は、users/show を試して応答の形で判断する。
+	const instance = await federatedInstanceService.fetchOrRegister(user.host);
+	if (instance.softwareName != null && instance.softwareName !== 'misskey') return;
 
-	const httpRequestService = moduleRef.get<HttpRequestService>('HttpRequestService', { strict: false });
-	const res = await httpRequestService.send(`https://${instance.host}/api/users/show`, {
-		method: 'POST',
-		headers: {
-			'Content-Type': 'application/json',
-		},
-		body: JSON.stringify({
-			userId: remoteUserId,
-		}),
-		timeout: FETCH_TIMEOUT_MS,
-		size: MAX_RESPONSE_BYTES,
-	});
-	const json: unknown = await res.json();
+	let json: unknown;
+	try {
+		const httpRequestService = moduleRef.get<HttpRequestService>('HttpRequestService', { strict: false });
+		const res = await httpRequestService.send(`https://${instance.host}/api/users/show`, {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json',
+			},
+			body: JSON.stringify({
+				userId: remoteUserId,
+			}),
+			timeout: FETCH_TIMEOUT_MS,
+			size: MAX_RESPONSE_BYTES,
+		});
+		json = await res.json();
+	} catch {
+		// 相手が Misskey でない・一時的な失敗など。actor の更新は壊さず、既存の保存内容も残す
+		return;
+	}
+
 	const decorations = sanitizeRemoteAvatarDecorations(json);
 	// 応答が想定の形でない場合は既存の保存内容を残す
 	if (decorations == null) return;
